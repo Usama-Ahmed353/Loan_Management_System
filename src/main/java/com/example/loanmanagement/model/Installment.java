@@ -14,9 +14,6 @@ public class Installment {
     private Long id;
 
     @ManyToOne
-    // ↑ Ek Loan ke
-    // bohat saare installments!
-
     @JoinColumn(
             name = "loan_id",
             nullable = false
@@ -25,24 +22,16 @@ public class Installment {
 
     @Column(nullable = false)
     private Integer installmentNo;
-    // ↑ Installment number: 1,2,3...
 
     @Column(nullable = false)
     private LocalDate dueDate;
-    // ↑ Kab pay karna hai?
 
     @Column(nullable = false)
     private Double amount;
-    // ↑ Kitna pay karna hai?
 
     @Column(nullable = false)
     private Boolean paidFlag = false;
-    // ↑ Pay hua? true/false
-    // Default: false (abhi nahi hua)
 
-    // ─────────────────────────
-    // CONSTRUCTORS
-    // ─────────────────────────
     public Installment() {}
 
     public Installment(
@@ -57,9 +46,6 @@ public class Installment {
         this.paidFlag = false;
     }
 
-    // ─────────────────────────
-    // GETTERS
-    // ─────────────────────────
     public Long getId() { return id; }
     public LoanApplication getLoan() {
         return loan;
@@ -77,9 +63,6 @@ public class Installment {
         return paidFlag;
     }
 
-    // ─────────────────────────
-    // SETTERS
-    // ─────────────────────────
     public void setId(Long id) {
         this.id = id;
     }
